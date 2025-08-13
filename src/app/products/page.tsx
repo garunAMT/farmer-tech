@@ -4,7 +4,9 @@ import { useState } from "react"
 import { Header } from "@/components/shared/header"
 import { ProductsGrid } from "@/components/shared/products-grid"
 import { ProductsFilters } from "@/components/shared/products-filters"
-import { Search } from "lucide-react"
+import { Search, Filter } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 
 export default function ProductsPage() {
   const [searchQuery, setSearchQuery] = useState("")
@@ -14,6 +16,7 @@ export default function ProductsPage() {
   const [inStockOnly, setInStockOnly] = useState(false)
   const [onSaleOnly, setOnSaleOnly] = useState(false)
   const [sortBy, setSortBy] = useState("featured")
+  const [isFilterOpen, setIsFilterOpen] = useState(false)
 
   const handleClearFilters = () => {
     setSelectedCategories([])
@@ -57,8 +60,8 @@ export default function ProductsPage() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="grid lg:grid-cols-4 gap-8">
-          {/* Filters Sidebar */}
-          <div className="lg:col-span-1">
+          {/* Desktop Filters Sidebar */}
+          <div className="hidden lg:block lg:col-span-1">
             <ProductsFilters
               selectedCategories={selectedCategories}
               setSelectedCategories={setSelectedCategories}
@@ -76,6 +79,37 @@ export default function ProductsPage() {
 
           {/* Products Grid */}
           <div className="lg:col-span-3">
+            <div className="flex items-center gap-3 mb-6 lg:hidden">
+              <Sheet open={isFilterOpen} onOpenChange={setIsFilterOpen}>
+                <SheetTrigger asChild>
+                  <Button variant="outline" className="flex-1 bg-transparent">
+                    <Filter className="h-4 w-4 mr-2" />
+                    Filters
+                  </Button>
+                </SheetTrigger>
+                <SheetContent side="left" className="w-full sm:w-80">
+                  <SheetHeader>
+                    <SheetTitle>Filter Products</SheetTitle>
+                  </SheetHeader>
+                  <div className="mt-6">
+                    <ProductsFilters
+                      selectedCategories={selectedCategories}
+                      setSelectedCategories={setSelectedCategories}
+                      selectedBrands={selectedBrands}
+                      setSelectedBrands={setSelectedBrands}
+                      priceRange={priceRange}
+                      setPriceRange={setPriceRange}
+                      inStockOnly={inStockOnly}
+                      setInStockOnly={setInStockOnly}
+                      onSaleOnly={onSaleOnly}
+                      setOnSaleOnly={setOnSaleOnly}
+                      onClearFilters={handleClearFilters}
+                    />
+                  </div>
+                </SheetContent>
+              </Sheet>
+            </div>
+
             <ProductsGrid
               searchQuery={searchQuery}
               selectedCategories={selectedCategories}

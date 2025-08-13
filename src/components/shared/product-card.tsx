@@ -23,12 +23,12 @@ export function ProductCard({ product }: ProductCardProps) {
   return (
     <div className="bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow duration-200 overflow-hidden group">
       {/* Image Container */}
-      <div className="relative aspect-square overflow-hidden">
+      <div className="relative aspect-auto overflow-hidden"> {/* aspect-square */}
         <Link href={`/products/${product.id}`}>
           <img
             src={product.image || "/placeholder.svg"}
             alt={product.name}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
+            className="w-full h-40 object-cover group-hover:scale-105 transition-transform duration-200"
           />
         </Link>
 
